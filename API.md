@@ -4,14 +4,6 @@
 <dt><a href="#TargetResource">TargetResource</a></dt>
 <dd><p>Instance of TargetResource represents resource that is ready to send to other environment. They are generated when target value added to ResourcePool via <code>set()</code> method.</p>
 </dd>
-<dt><a href="#RequestHandlers">RequestHandlers</a></dt>
-<dd></dd>
-<dt><a href="#RequestTargetDecorator">RequestTargetDecorator</a></dt>
-<dd></dd>
-<dt><a href="#RequestFactory">RequestFactory</a></dt>
-<dd></dd>
-<dt><a href="#RequestTargetInternals">RequestTargetInternals</a></dt>
-<dd></dd>
 <dt><a href="#DataAccessInterface">DataAccessInterface</a></dt>
 <dd></dd>
 </dl>
@@ -19,6 +11,9 @@
 ## Typedefs
 
 <dl>
+<dt><a href="#EventDispatcher">EventDispatcher</a> : <code>Object</code></dt>
+<dd><p>For more information look in GitHub <a href="https://github.com/burdiuz/js-event-dispatcher">EventDispatcher</a> repo.</p>
+</dd>
 <dt><a href="#CommandDataPack">CommandDataPack</a> : <code>Object</code></dt>
 <dd></dd>
 <dt><a href="#RAWResource">RAWResource</a> : <code>Object</code></dt>
@@ -147,58 +142,6 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
 | resourceType | <code>string</code> | 
 | [id] | <code>string</code> | 
 
-<a name="RequestHandlers"></a>
-
-## RequestHandlers
-**Kind**: global class  
-<a name="new_RequestHandlers_new"></a>
-
-### new RequestHandlers(proxyEnabled)
-
-| Param | Type |
-| --- | --- |
-| proxyEnabled | <code>boolean</code> | 
-
-<a name="RequestTargetDecorator"></a>
-
-## RequestTargetDecorator
-**Kind**: global class  
-<a name="new_RequestTargetDecorator_new"></a>
-
-### new RequestTargetDecorator(_factory, _handlers)
-
-| Param | Type |
-| --- | --- |
-| _factory | <code>[RequestFactory](#RequestFactory)</code> | 
-| _handlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
-
-<a name="RequestFactory"></a>
-
-## RequestFactory
-**Kind**: global class  
-<a name="new_RequestFactory_new"></a>
-
-### new RequestFactory(handlers, _cacheImpl)
-
-| Param | Type |
-| --- | --- |
-| handlers |  | 
-| _cacheImpl | <code>[ICacheImpl](#ICacheImpl)</code> | 
-
-<a name="RequestTargetInternals"></a>
-
-## RequestTargetInternals
-**Kind**: global class  
-<a name="new_RequestTargetInternals_new"></a>
-
-### new RequestTargetInternals(_requestTarget, _promise, _requestHandlers)
-
-| Param | Type |
-| --- | --- |
-| _requestTarget | <code>RequestTarget</code> | 
-| _promise | <code>Promise</code> | 
-| _requestHandlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
-
 <a name="DataAccessInterface"></a>
 
 ## DataAccessInterface
@@ -210,7 +153,7 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
         * [.poolRegistry](#DataAccessInterface+poolRegistry) : <code>ResourcePoolRegistry</code>
         * [.pool](#DataAccessInterface+pool) : <code>ResourcePool</code>
         * [.resourceConverter](#DataAccessInterface+resourceConverter) : <code>ResourceConverter</code>
-        * [.factory](#DataAccessInterface+factory) : <code>[RequestFactory](#RequestFactory)</code>
+        * [.factory](#DataAccessInterface+factory) : <code>[RequestFactory](#new_RequestFactory_new)</code>
         * [.proxyEnabled](#DataAccessInterface+proxyEnabled) : <code>boolean</code>
         * [.parse(data)](#DataAccessInterface+parse) ⇒ <code>Object</code>
         * [.toJSON(data)](#DataAccessInterface+toJSON) ⇒ <code>Object</code>
@@ -218,7 +161,7 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
         * [.IConvertible](#DataAccessInterface.IConvertible)
         * [.Deferred](#DataAccessInterface.Deferred)
         * [.CommandDescriptor](#DataAccessInterface.CommandDescriptor)
-            * [new CommandDescriptor(type, handle, [name=], [isTemporary=])](#new_DataAccessInterface.CommandDescriptor_new)
+            * [new CommandDescriptor(type, handle, [name=], [isTemporary=], [cacheable], [virtual])](#new_DataAccessInterface.CommandDescriptor_new)
             * _instance_
                 * [.type](#DataAccessInterface.CommandDescriptor+type) : <code>String</code> &#124; <code>Object</code>
                 * [.handle](#DataAccessInterface.CommandDescriptor+handle) : <code>[handle](#DataAccessInterface.CommandDescriptor..handle)</code>
@@ -229,8 +172,8 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
                 * [.create(command, handle, [name=], [isTemporary=], [cacheable], [virtual])](#DataAccessInterface.CommandDescriptor.create) ⇒ <code>CommandDescriptor</code>
             * _inner_
                 * [~handle](#DataAccessInterface.CommandDescriptor..handle) ⇒ <code>void</code>
-                * [~isTemporary](#DataAccessInterface.CommandDescriptor..isTemporary) ⇒ <code>void</code>
-        * [.ResourcePool](#DataAccessInterface.ResourcePool) ⇐ <code>EventDispatcher</code>
+                * [~isTemporary](#DataAccessInterface.CommandDescriptor..isTemporary) ⇒ <code>boolean</code>
+        * [.ResourcePool](#DataAccessInterface.ResourcePool) ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
             * _instance_
                 * [.has(target)](#DataAccessInterface.ResourcePool+has) ⇒ <code>\*</code>
                 * [.get(target)](#DataAccessInterface.ResourcePool+get) ⇒ <code>[TargetResource](#TargetResource)</code>
@@ -246,15 +189,23 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
                 * [.create()](#DataAccessInterface.ResourcePool.create) ⇒ <code>ResourcePool</code>
             * _inner_
                 * [~Events](#DataAccessInterface.ResourcePool..Events) : <code>Object</code>
-        * [.ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry) ⇐ <code>EventDispatcher</code>
+        * [.ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry) ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
             * _static_
                 * [.Events](#DataAccessInterface.ResourcePoolRegistry.Events) : <code>[Events](#DataAccessInterface.ResourcePoolRegistry..Events)</code>
                 * [.defaultResourcePool](#DataAccessInterface.ResourcePoolRegistry.defaultResourcePool) : <code>[ResourcePool](#DataAccessInterface.ResourcePool)</code>
                 * [.create()](#DataAccessInterface.ResourcePoolRegistry.create) ⇒ <code>[ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry)</code>
             * _inner_
                 * [~Events](#DataAccessInterface.ResourcePoolRegistry..Events) : <code>Object</code>
-        * [.ResourceConverter](#DataAccessInterface.ResourceConverter) ⇐ <code>EventDispatcher</code>
+        * [.ResourceConverter](#DataAccessInterface.ResourceConverter) ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
             * [new ResourceConverter(factory, registry, pool, handlers)](#new_DataAccessInterface.ResourceConverter_new)
+            * _instance_
+                * [.resourceToObject(data)](#DataAccessInterface.ResourceConverter+resourceToObject) ⇒ <code>\*</code>
+                * [.lookupForPending(data)](#DataAccessInterface.ResourceConverter+lookupForPending) ⇒ <code>Array</code>
+            * _static_
+                * [.Events](#DataAccessInterface.ResourceConverter.Events) : <code>[Events](#DataAccessInterface.ResourceConverter..Events)</code>
+                * [.create(factory, registry, pool, handlers)](#DataAccessInterface.ResourceConverter.create) ⇒ <code>ResourceConverter</code>
+            * _inner_
+                * [~Events](#DataAccessInterface.ResourceConverter..Events) : <code>Object</code>
         * [.RequestTarget](#DataAccessInterface.RequestTarget)
             * [new RequestTarget(_promise, _requestHandlers)](#new_DataAccessInterface.RequestTarget_new)
         * [.ProxyCommands](#DataAccessInterface.ProxyCommands) : <code>object</code>
@@ -312,7 +263,7 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
 **Read only**: true  
 <a name="DataAccessInterface+factory"></a>
 
-### dataAccessInterface.factory : <code>[RequestFactory](#RequestFactory)</code>
+### dataAccessInterface.factory : <code>[RequestFactory](#new_RequestFactory_new)</code>
 **Kind**: instance property of <code>[DataAccessInterface](#DataAccessInterface)</code>  
 **Read only**: true  
 <a name="DataAccessInterface+proxyEnabled"></a>
@@ -351,10 +302,17 @@ Interface for all resource types, these will be treated as resources automatical
 <a name="DataAccessInterface.CommandDescriptor"></a>
 
 ### DataAccessInterface.CommandDescriptor
+CommandDescriptor represents command that should be executed on resource object.
+Each CommandDescriptor must describe property name, command type and handler function that will be called when command should be executed.
+When new resource parsed from RAW object, it will be converted to RequestTarget.
+Each RequestTarget object is decorated with methods named by `CommandDescriptor.name`.
+Calling this method will start `CommandDescriptor.type` command execution and immediately returns a Promise that should be resolved in `CommandDescriptor.handle`.
+Optionally isTemporary, cacheable and virtual parameters may be supplied.
+
 **Kind**: static class of <code>[DataAccessInterface](#DataAccessInterface)</code>  
 
 * [.CommandDescriptor](#DataAccessInterface.CommandDescriptor)
-    * [new CommandDescriptor(type, handle, [name=], [isTemporary=])](#new_DataAccessInterface.CommandDescriptor_new)
+    * [new CommandDescriptor(type, handle, [name=], [isTemporary=], [cacheable], [virtual])](#new_DataAccessInterface.CommandDescriptor_new)
     * _instance_
         * [.type](#DataAccessInterface.CommandDescriptor+type) : <code>String</code> &#124; <code>Object</code>
         * [.handle](#DataAccessInterface.CommandDescriptor+handle) : <code>[handle](#DataAccessInterface.CommandDescriptor..handle)</code>
@@ -365,18 +323,20 @@ Interface for all resource types, these will be treated as resources automatical
         * [.create(command, handle, [name=], [isTemporary=], [cacheable], [virtual])](#DataAccessInterface.CommandDescriptor.create) ⇒ <code>CommandDescriptor</code>
     * _inner_
         * [~handle](#DataAccessInterface.CommandDescriptor..handle) ⇒ <code>void</code>
-        * [~isTemporary](#DataAccessInterface.CommandDescriptor..isTemporary) ⇒ <code>void</code>
+        * [~isTemporary](#DataAccessInterface.CommandDescriptor..isTemporary) ⇒ <code>boolean</code>
 
 <a name="new_DataAccessInterface.CommandDescriptor_new"></a>
 
-#### new CommandDescriptor(type, handle, [name=], [isTemporary=])
+#### new CommandDescriptor(type, handle, [name=], [isTemporary=], [cacheable], [virtual])
 
-| Param | Type |
-| --- | --- |
-| type | <code>String</code> &#124; <code>Object</code> | 
-| handle | <code>function</code> | 
-| [name=] | <code>String</code> &#124; <code>Symbol</code> | 
-| [isTemporary=] | <code>function</code> | 
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| type | <code>String</code> &#124; <code>Object</code> |  | Command type |
+| handle | <code>[handle](#DataAccessInterface.CommandDescriptor..handle)</code> |  | Command handle function |
+| [name=] | <code>String</code> &#124; <code>Symbol</code> |  | Method name |
+| [isTemporary=] | <code>[isTemporary](#DataAccessInterface.CommandDescriptor..isTemporary)</code> |  |  |
+| [cacheable] | <code>boolean</code> | <code>false</code> |  |
+| [virtual] | <code>boolean</code> | <code>false</code> |  |
 
 <a name="DataAccessInterface.CommandDescriptor+type"></a>
 
@@ -439,8 +399,9 @@ Creates immutable CommandDescriptor instance. It is strongly recommended to use 
 
 <a name="DataAccessInterface.CommandDescriptor..isTemporary"></a>
 
-#### CommandDescriptor~isTemporary ⇒ <code>void</code>
+#### CommandDescriptor~isTemporary ⇒ <code>boolean</code>
 **Kind**: inner typedef of <code>[CommandDescriptor](#DataAccessInterface.CommandDescriptor)</code>  
+**Returns**: <code>boolean</code> - If true, RequestTarget object will be destroyed after serving last command in its queue.  
 
 | Param | Type |
 | --- | --- |
@@ -451,11 +412,11 @@ Creates immutable CommandDescriptor instance. It is strongly recommended to use 
 
 <a name="DataAccessInterface.ResourcePool"></a>
 
-### DataAccessInterface.ResourcePool ⇐ <code>EventDispatcher</code>
+### DataAccessInterface.ResourcePool ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
 **Kind**: static class of <code>[DataAccessInterface](#DataAccessInterface)</code>  
-**Extends:** <code>EventDispatcher</code>  
+**Extends:** <code>[EventDispatcher](#EventDispatcher)</code>  
 
-* [.ResourcePool](#DataAccessInterface.ResourcePool) ⇐ <code>EventDispatcher</code>
+* [.ResourcePool](#DataAccessInterface.ResourcePool) ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
     * _instance_
         * [.has(target)](#DataAccessInterface.ResourcePool+has) ⇒ <code>\*</code>
         * [.get(target)](#DataAccessInterface.ResourcePool+get) ⇒ <code>[TargetResource](#TargetResource)</code>
@@ -559,14 +520,14 @@ Creates immutable CommandDescriptor instance. It is strongly recommended to use 
 
 <a name="DataAccessInterface.ResourcePoolRegistry"></a>
 
-### DataAccessInterface.ResourcePoolRegistry ⇐ <code>EventDispatcher</code>
+### DataAccessInterface.ResourcePoolRegistry ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
 Collection of ResourcePool instances. Allows lookup for ResourcePool by its Id.
 When ResourcePool is registered in ResourcePoolRegistry, it subscribes to ResourcePool POOL_DESTROYED event and removes pool from registry after its destroyed.
 
 **Kind**: static class of <code>[DataAccessInterface](#DataAccessInterface)</code>  
-**Extends:** <code>EventDispatcher</code>  
+**Extends:** <code>[EventDispatcher](#EventDispatcher)</code>  
 
-* [.ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry) ⇐ <code>EventDispatcher</code>
+* [.ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry) ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
     * _static_
         * [.Events](#DataAccessInterface.ResourcePoolRegistry.Events) : <code>[Events](#DataAccessInterface.ResourcePoolRegistry..Events)</code>
         * [.defaultResourcePool](#DataAccessInterface.ResourcePoolRegistry.defaultResourcePool) : <code>[ResourcePool](#DataAccessInterface.ResourcePool)</code>
@@ -606,19 +567,84 @@ Create new instance of ResourcePoolRegistry.
 
 <a name="DataAccessInterface.ResourceConverter"></a>
 
-### DataAccessInterface.ResourceConverter ⇐ <code>EventDispatcher</code>
+### DataAccessInterface.ResourceConverter ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
+Resource converter contains bunch of methods to lookup for resources and registering them, converting them into RAWResource or into RequestTargets, depending on their origin.
+Before sending data, bundled resources should be registered in ResourcePool and then converted to RAWResource objects.
+After data received, its RAWResources should be converted to RequestTargets for not resolved resources or to resource target values otherwise.
+Resource can be resolved by its `id` and `poolId`, if ResourceConverter can find ResourcePool with id from poolId, it will try to get target resource value and
+replace with it RAWResource object. It ResourcePool not found, ResourceConverter assumes that resource come from other origin/environment and
+creates RequestTarget object that can be target object for commands.
+ResourceConverter while handling data does not look deeply, so its developer responsibility to convert deeply nested resource targets.
+
 **Kind**: static class of <code>[DataAccessInterface](#DataAccessInterface)</code>  
-**Extends:** <code>EventDispatcher</code>  
+**Extends:** <code>[EventDispatcher](#EventDispatcher)</code>  
+
+* [.ResourceConverter](#DataAccessInterface.ResourceConverter) ⇐ <code>[EventDispatcher](#EventDispatcher)</code>
+    * [new ResourceConverter(factory, registry, pool, handlers)](#new_DataAccessInterface.ResourceConverter_new)
+    * _instance_
+        * [.resourceToObject(data)](#DataAccessInterface.ResourceConverter+resourceToObject) ⇒ <code>\*</code>
+        * [.lookupForPending(data)](#DataAccessInterface.ResourceConverter+lookupForPending) ⇒ <code>Array</code>
+    * _static_
+        * [.Events](#DataAccessInterface.ResourceConverter.Events) : <code>[Events](#DataAccessInterface.ResourceConverter..Events)</code>
+        * [.create(factory, registry, pool, handlers)](#DataAccessInterface.ResourceConverter.create) ⇒ <code>ResourceConverter</code>
+    * _inner_
+        * [~Events](#DataAccessInterface.ResourceConverter..Events) : <code>Object</code>
+
 <a name="new_DataAccessInterface.ResourceConverter_new"></a>
 
 #### new ResourceConverter(factory, registry, pool, handlers)
 
 | Param | Type |
 | --- | --- |
-| factory | <code>[RequestFactory](#RequestFactory)</code> | 
-| registry | <code>ResourcePoolRegistry</code> | 
-| pool | <code>ResourcePool</code> | 
-| handlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
+| factory | <code>[RequestFactory](#new_RequestFactory_new)</code> | 
+| registry | <code>[ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry)</code> | 
+| pool | <code>[ResourcePool](#DataAccessInterface.ResourcePool)</code> | 
+| handlers | <code>[RequestHandlers](#new_RequestHandlers_new)</code> | 
+
+<a name="DataAccessInterface.ResourceConverter+resourceToObject"></a>
+
+#### resourceConverter.resourceToObject(data) ⇒ <code>\*</code>
+**Kind**: instance method of <code>[ResourceConverter](#DataAccessInterface.ResourceConverter)</code>  
+
+| Param | Type |
+| --- | --- |
+| data | <code>\*</code> | 
+
+<a name="DataAccessInterface.ResourceConverter+lookupForPending"></a>
+
+#### resourceConverter.lookupForPending(data) ⇒ <code>Array</code>
+**Kind**: instance method of <code>[ResourceConverter](#DataAccessInterface.ResourceConverter)</code>  
+
+| Param | Type |
+| --- | --- |
+| data | <code>\*</code> | 
+
+<a name="DataAccessInterface.ResourceConverter.Events"></a>
+
+#### ResourceConverter.Events : <code>[Events](#DataAccessInterface.ResourceConverter..Events)</code>
+**Kind**: static property of <code>[ResourceConverter](#DataAccessInterface.ResourceConverter)</code>  
+<a name="DataAccessInterface.ResourceConverter.create"></a>
+
+#### ResourceConverter.create(factory, registry, pool, handlers) ⇒ <code>ResourceConverter</code>
+**Kind**: static method of <code>[ResourceConverter](#DataAccessInterface.ResourceConverter)</code>  
+
+| Param | Type |
+| --- | --- |
+| factory | <code>[RequestFactory](#new_RequestFactory_new)</code> | 
+| registry | <code>[ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry)</code> | 
+| pool | <code>[ResourcePool](#DataAccessInterface.ResourcePool)</code> | 
+| handlers | <code>[RequestHandlers](#new_RequestHandlers_new)</code> | 
+
+<a name="DataAccessInterface.ResourceConverter..Events"></a>
+
+#### ResourceConverter~Events : <code>Object</code>
+**Kind**: inner typedef of <code>[ResourceConverter](#DataAccessInterface.ResourceConverter)</code>  
+**Properties**
+
+| Name | Type | Description |
+| --- | --- | --- |
+| RESOURCE_CREATED | <code>string</code> | Event fired when RequestTarget created from RAWResource object |
+| RESOURCE_CONVERTED | <code>string</code> | Event fired when resource created from target value |
 
 <a name="DataAccessInterface.RequestTarget"></a>
 
@@ -633,7 +659,7 @@ The object that will be available on other side
 | Param | Type |
 | --- | --- |
 | _promise | <code>Promise</code> | 
-| _requestHandlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
+| _requestHandlers | <code>[RequestHandlers](#new_RequestHandlers_new)</code> | 
 
 <a name="DataAccessInterface.ProxyCommands"></a>
 
@@ -813,6 +839,21 @@ Contains property names that cannot be used for CommandDescriptor's
 
 ### DataAccessInterface.createDeferred() ⇒ <code>Deferred</code>
 **Kind**: static method of <code>[DataAccessInterface](#DataAccessInterface)</code>  
+<a name="EventDispatcher"></a>
+
+## EventDispatcher : <code>Object</code>
+For more information look in GitHub [EventDispatcher](https://github.com/burdiuz/js-event-dispatcher) repo.
+
+**Kind**: global typedef  
+**Properties**
+
+| Name | Type |
+| --- | --- |
+| addEventListener | <code>function</code> | 
+| removeEventListener | <code>function</code> | 
+| hasEventListener | <code>function</code> | 
+| dispatchEvent | <code>function</code> | 
+
 <a name="CommandDataPack"></a>
 
 ## CommandDataPack : <code>Object</code>
