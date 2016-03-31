@@ -1,24 +1,19 @@
-## Modules
-
-<dl>
-<dt><a href="#module_DataAccessInterface">DataAccessInterface</a></dt>
-<dd></dd>
-</dl>
-
 ## Classes
 
 <dl>
 <dt><a href="#TargetResource">TargetResource</a></dt>
 <dd><p>Instance of TargetResource represents resource that is ready to send to other environment. They are generated when target value added to ResourcePool via <code>set()</code> method.</p>
 </dd>
-</dl>
-
-## Members
-
-<dl>
+<dt><a href="#RequestHandlers">RequestHandlers</a></dt>
+<dd></dd>
+<dt><a href="#RequestTargetDecorator">RequestTargetDecorator</a></dt>
+<dd></dd>
+<dt><a href="#RequestFactory">RequestFactory</a></dt>
+<dd></dd>
+<dt><a href="#RequestTargetInternals">RequestTargetInternals</a></dt>
+<dd></dd>
 <dt><a href="#DataAccessInterface">DataAccessInterface</a></dt>
-<dd><p>Created by Oleg Galaburda on 29.03.16.</p>
-</dd>
+<dd></dd>
 </dl>
 
 ## Typedefs
@@ -29,30 +24,6 @@
 <dt><a href="#RAWResource">RAWResource</a> : <code>Object</code></dt>
 <dd></dd>
 </dl>
-
-<a name="module_DataAccessInterface"></a>
-
-## DataAccessInterface
-
-* [DataAccessInterface](#module_DataAccessInterface)
-    * [~DataAccessInterface](#module_DataAccessInterface..DataAccessInterface)
-        * [new DataAccessInterface(handlers, [proxyEnabled], [poolRegistry], [pool], [cacheImpl])](#new_module_DataAccessInterface..DataAccessInterface_new)
-
-<a name="module_DataAccessInterface..DataAccessInterface"></a>
-
-### DataAccessInterface~DataAccessInterface
-**Kind**: inner class of <code>[DataAccessInterface](#module_DataAccessInterface)</code>  
-<a name="new_module_DataAccessInterface..DataAccessInterface_new"></a>
-
-#### new DataAccessInterface(handlers, [proxyEnabled], [poolRegistry], [pool], [cacheImpl])
-
-| Param | Type | Default |
-| --- | --- | --- |
-| handlers | <code>[Array.&lt;CommandDescriptor&gt;](#DataAccessInterface.CommandDescriptor)</code> &#124; <code>Object.&lt;string, (function()\|DataAccessInterface.CommandDescriptor)&gt;</code> |  | 
-| [proxyEnabled] | <code>boolean</code> | <code>false</code> | 
-| [poolRegistry] | <code>ResourcePoolRegistry</code> |  | 
-| [pool] | <code>ResourcePool</code> |  | 
-| [cacheImpl] | <code>[ICacheImpl](#ICacheImpl)</code> |  | 
 
 <a name="ICacheImpl"></a>
 
@@ -176,19 +147,70 @@ Remove target value from its ResourcePool and destroy TargetResource. After its 
 | resourceType | <code>string</code> | 
 | [id] | <code>string</code> | 
 
+<a name="RequestHandlers"></a>
+
+## RequestHandlers
+**Kind**: global class  
+<a name="new_RequestHandlers_new"></a>
+
+### new RequestHandlers(proxyEnabled)
+
+| Param | Type |
+| --- | --- |
+| proxyEnabled | <code>boolean</code> | 
+
+<a name="RequestTargetDecorator"></a>
+
+## RequestTargetDecorator
+**Kind**: global class  
+<a name="new_RequestTargetDecorator_new"></a>
+
+### new RequestTargetDecorator(_factory, _handlers)
+
+| Param | Type |
+| --- | --- |
+| _factory | <code>[RequestFactory](#RequestFactory)</code> | 
+| _handlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
+
+<a name="RequestFactory"></a>
+
+## RequestFactory
+**Kind**: global class  
+<a name="new_RequestFactory_new"></a>
+
+### new RequestFactory(handlers, _cacheImpl)
+
+| Param | Type |
+| --- | --- |
+| handlers |  | 
+| _cacheImpl | <code>[ICacheImpl](#ICacheImpl)</code> | 
+
+<a name="RequestTargetInternals"></a>
+
+## RequestTargetInternals
+**Kind**: global class  
+<a name="new_RequestTargetInternals_new"></a>
+
+### new RequestTargetInternals(_requestTarget, _promise, _requestHandlers)
+
+| Param | Type |
+| --- | --- |
+| _requestTarget | <code>RequestTarget</code> | 
+| _promise | <code>Promise</code> | 
+| _requestHandlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
+
 <a name="DataAccessInterface"></a>
 
 ## DataAccessInterface
-Created by Oleg Galaburda on 29.03.16.
-
-**Kind**: global variable  
+**Kind**: global class  
 
 * [DataAccessInterface](#DataAccessInterface)
+    * [new DataAccessInterface(handlers, [proxyEnabled], [poolRegistry], [pool], [cacheImpl])](#new_DataAccessInterface_new)
     * _instance_
         * [.poolRegistry](#DataAccessInterface+poolRegistry) : <code>ResourcePoolRegistry</code>
         * [.pool](#DataAccessInterface+pool) : <code>ResourcePool</code>
         * [.resourceConverter](#DataAccessInterface+resourceConverter) : <code>ResourceConverter</code>
-        * [.factory](#DataAccessInterface+factory) : <code>RequestFactory</code>
+        * [.factory](#DataAccessInterface+factory) : <code>[RequestFactory](#RequestFactory)</code>
         * [.proxyEnabled](#DataAccessInterface+proxyEnabled) : <code>boolean</code>
         * [.parse(data)](#DataAccessInterface+parse) ⇒ <code>Object</code>
         * [.toJSON(data)](#DataAccessInterface+toJSON) ⇒ <code>Object</code>
@@ -231,8 +253,10 @@ Created by Oleg Galaburda on 29.03.16.
                 * [.create()](#DataAccessInterface.ResourcePoolRegistry.create) ⇒ <code>[ResourcePoolRegistry](#DataAccessInterface.ResourcePoolRegistry)</code>
             * _inner_
                 * [~Events](#DataAccessInterface.ResourcePoolRegistry..Events) : <code>Object</code>
-        * [.ResourceConverter](#DataAccessInterface.ResourceConverter)
+        * [.ResourceConverter](#DataAccessInterface.ResourceConverter) ⇐ <code>EventDispatcher</code>
+            * [new ResourceConverter(factory, registry, pool, handlers)](#new_DataAccessInterface.ResourceConverter_new)
         * [.RequestTarget](#DataAccessInterface.RequestTarget)
+            * [new RequestTarget(_promise, _requestHandlers)](#new_DataAccessInterface.RequestTarget_new)
         * [.ProxyCommands](#DataAccessInterface.ProxyCommands) : <code>object</code>
             * _static_
                 * [.GET](#DataAccessInterface.ProxyCommands.GET) : <code>string</code>
@@ -259,6 +283,18 @@ Created by Oleg Galaburda on 29.03.16.
         * [.create(handlers, [proxyEnabled], [poolRegistry], [pool], [cacheImpl])](#DataAccessInterface.create) ⇒ <code>[DataAccessInterface](#DataAccessInterface)</code>
         * [.createDeferred()](#DataAccessInterface.createDeferred) ⇒ <code>Deferred</code>
 
+<a name="new_DataAccessInterface_new"></a>
+
+### new DataAccessInterface(handlers, [proxyEnabled], [poolRegistry], [pool], [cacheImpl])
+
+| Param | Type | Default |
+| --- | --- | --- |
+| handlers | <code>[Array.&lt;CommandDescriptor&gt;](#DataAccessInterface.CommandDescriptor)</code> &#124; <code>Object.&lt;string, (function()\|DataAccessInterface.CommandDescriptor)&gt;</code> |  | 
+| [proxyEnabled] | <code>boolean</code> | <code>false</code> | 
+| [poolRegistry] | <code>ResourcePoolRegistry</code> |  | 
+| [pool] | <code>ResourcePool</code> |  | 
+| [cacheImpl] | <code>[ICacheImpl](#ICacheImpl)</code> |  | 
+
 <a name="DataAccessInterface+poolRegistry"></a>
 
 ### dataAccessInterface.poolRegistry : <code>ResourcePoolRegistry</code>
@@ -276,7 +312,7 @@ Created by Oleg Galaburda on 29.03.16.
 **Read only**: true  
 <a name="DataAccessInterface+factory"></a>
 
-### dataAccessInterface.factory : <code>RequestFactory</code>
+### dataAccessInterface.factory : <code>[RequestFactory](#RequestFactory)</code>
 **Kind**: instance property of <code>[DataAccessInterface](#DataAccessInterface)</code>  
 **Read only**: true  
 <a name="DataAccessInterface+proxyEnabled"></a>
@@ -570,12 +606,35 @@ Create new instance of ResourcePoolRegistry.
 
 <a name="DataAccessInterface.ResourceConverter"></a>
 
-### DataAccessInterface.ResourceConverter
+### DataAccessInterface.ResourceConverter ⇐ <code>EventDispatcher</code>
 **Kind**: static class of <code>[DataAccessInterface](#DataAccessInterface)</code>  
+**Extends:** <code>EventDispatcher</code>  
+<a name="new_DataAccessInterface.ResourceConverter_new"></a>
+
+#### new ResourceConverter(factory, registry, pool, handlers)
+
+| Param | Type |
+| --- | --- |
+| factory | <code>[RequestFactory](#RequestFactory)</code> | 
+| registry | <code>ResourcePoolRegistry</code> | 
+| pool | <code>ResourcePool</code> | 
+| handlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
+
 <a name="DataAccessInterface.RequestTarget"></a>
 
 ### DataAccessInterface.RequestTarget
 **Kind**: static class of <code>[DataAccessInterface](#DataAccessInterface)</code>  
+<a name="new_DataAccessInterface.RequestTarget_new"></a>
+
+#### new RequestTarget(_promise, _requestHandlers)
+The object that will be available on other side
+
+
+| Param | Type |
+| --- | --- |
+| _promise | <code>Promise</code> | 
+| _requestHandlers | <code>[RequestHandlers](#RequestHandlers)</code> | 
+
 <a name="DataAccessInterface.ProxyCommands"></a>
 
 ### DataAccessInterface.ProxyCommands : <code>object</code>
